@@ -1,6 +1,32 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
+<script>
+/* ── ÖZ-DENETİM ──
+   1) Hataları yerel günlüğe kaydeder (son 50 kayıt).
+   2) Art arda 3 açılış sorununda geçici önbelleği temizler (güvenli mod).
+   3) Hesap sonuçlarını DEĞİŞTİRMEZ; sadece hata kaydı tutar. */
+(function(){
+  var LOG_KEY='hais_hata_gunlugu', CRASH_KEY='hais_acilis_sayaci', MAX=50;
+  function oku(k,v){try{var x=localStorage.getItem(k);return x==null?v:JSON.parse(x);}catch(e){return v;}}
+  function yaz(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  function kaydet(tur,mesaj){
+    var g=oku(LOG_KEY,[]); g.push({t:new Date().toISOString(),tur:tur,mesaj:String(mesaj).slice(0,300)});
+    if(g.length>MAX) g=g.slice(-MAX); yaz(LOG_KEY,g);
+  }
+  var sayac=oku(CRASH_KEY,0)+1; yaz(CRASH_KEY,sayac);
+  if(sayac>=3){
+    kaydet('guvenli-mod','Art arda '+sayac+' açılış sorunu; önbellek temizlendi');
+    try{localStorage.removeItem('elevationCache');}catch(e){}
+    yaz(CRASH_KEY,0);
+  }
+  window.addEventListener('error',function(e){kaydet('js-hata',(e.message||'')+' satır '+(e.lineno||'?'));});
+  window.addEventListener('unhandledrejection',function(e){var r=e.reason; kaydet('promise-hata',(r&&r.message)||r);});
+  window.addEventListener('load',function(){setTimeout(function(){yaz(CRASH_KEY,0);},3000);});
+  window.haisHataGunlugu=function(){return oku(LOG_KEY,[]);};
+  window.haisHataTemizle=function(){yaz(LOG_KEY,[]);};
+})();
+</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <title>HAİS Havan 81/106/120 Ateş İdare | MGRS, Düzeltmeler, İleri Gözetleyici</title>
@@ -4931,7 +4957,7 @@ body {
 
             // SW kodu inline — ayrı sw.js dosyası gerekmez
             var swCode = `
-const CACHE = 'hais-v87';
+const CACHE = 'hais-v88';
 const ASSETS = [location.href];
 
 self.addEventListener('install', e => {
@@ -5019,7 +5045,7 @@ self.addEventListener('fetch', e => {
                         navigator.serviceWorker.register(swUrl, { scope: './' })
                             .then(function(reg) {
                                 console.log('[PWA] SW inline (blob) kayıtlı — geçici, yedek çözüm');
-                                caches.open('hais-v87').then(function(c) {
+                                caches.open('hais-v88').then(function(c) {
                                     c.add(location.href);
                                 });
                             })
