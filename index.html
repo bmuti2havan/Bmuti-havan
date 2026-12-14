@@ -25,6 +25,24 @@
   window.addEventListener('load',function(){setTimeout(function(){yaz(CRASH_KEY,0);},3000);});
   window.haisHataGunlugu=function(){return oku(LOG_KEY,[]);};
   window.haisHataTemizle=function(){yaz(LOG_KEY,[]);};
+  window.haisHataGoster=function(){
+    var eski=document.getElementById('haisHataOv'); if(eski) eski.remove();
+    var ov=document.createElement('div'); ov.id='haisHataOv';
+    ov.style.cssText='position:fixed;inset:0;z-index:9700;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:14px;';
+    var kutu=document.createElement('div');
+    kutu.style.cssText='background:#fff;color:#111;border-radius:12px;max-width:520px;width:100%;max-height:85vh;display:flex;flex-direction:column;padding:14px;';
+    var baslik=document.createElement('div'); baslik.textContent='🩺 Hata Günlüğü'; baslik.style.cssText='font-weight:800;font-size:1.05rem;margin-bottom:8px;';
+    var pre=document.createElement('pre'); pre.style.cssText='flex:1;overflow:auto;font-size:.75rem;white-space:pre-wrap;background:#f3f4f6;padding:8px;border-radius:8px;margin:0;';
+    var g=window.haisHataGunlugu();
+    pre.textContent = g.length ? g.slice().reverse().map(function(x){return String(x.t).replace('T',' ').slice(0,19)+'  ['+x.tur+']\n'+x.mesaj;}).join('\n\n') : 'Kayıt yok. Uygulama sorunsuz çalışıyor.';
+    var alt=document.createElement('div'); alt.style.cssText='display:flex;gap:8px;margin-top:10px;justify-content:flex-end;';
+    function btn(t,f){var b=document.createElement('button'); b.textContent=t; b.style.cssText='padding:8px 14px;border-radius:8px;border:0;font-weight:700;cursor:pointer;'; b.onclick=f; return b;}
+    alt.appendChild(btn('Temizle', function(){ window.haisHataTemizle(); pre.textContent='Kayıtlar temizlendi.'; }));
+    alt.appendChild(btn('Kapat', function(){ ov.remove(); }));
+    kutu.appendChild(baslik); kutu.appendChild(pre); kutu.appendChild(alt); ov.appendChild(kutu);
+    ov.addEventListener('click', function(e){ if(e.target===ov) ov.remove(); });
+    document.body.appendChild(ov);
+  };
 })();
 </script>
     <meta charset="UTF-8">
@@ -4957,7 +4975,7 @@ body {
 
             // SW kodu inline — ayrı sw.js dosyası gerekmez
             var swCode = `
-const CACHE = 'hais-v88';
+const CACHE = 'hais-v89';
 const ASSETS = [location.href];
 
 self.addEventListener('install', e => {
@@ -5045,7 +5063,7 @@ self.addEventListener('fetch', e => {
                         navigator.serviceWorker.register(swUrl, { scope: './' })
                             .then(function(reg) {
                                 console.log('[PWA] SW inline (blob) kayıtlı — geçici, yedek çözüm');
-                                caches.open('hais-v88').then(function(c) {
+                                caches.open('hais-v89').then(function(c) {
                                     c.add(location.href);
                                 });
                             })
@@ -8567,7 +8585,6 @@ Mesafe düzeltmesi: ${metro.toplamM >= 0 ? '+' : ''}${metro.toplamM} m\n`;
 
     var _mapInitTries = 0;
     function initMap() {
-        return; // Harita modu kaldırıldı
         if (_map) return;
         // Leaflet (L) CDN'den yükleniyor; sayfa hızlı açıldığında veya bağlantı
         // yavaşken init anında henüz hazır olmayabilir. Eskiden tek denemede
@@ -11857,6 +11874,7 @@ body.app-mode #appUstBildirim{display:block}
 <div id="appOzet" onclick="appAc('sonuc')"><span id="appOzetMetin"></span><span>Detay ›</span></div>
 <div id="appNav">
   <button type="button" data-nav="hesap" class="on"><span class="i">🏠</span>Hesap</button>
+  <button type="button" data-nav="harita"><span class="i">🗺️</span>Harita</button>
   <button type="button" data-nav="konvoy"><span class="i">🚗</span>Konvoy</button>
   <button type="button" data-nav="metro"><span class="i">📡</span>Metro</button>
   <button type="button" data-nav="diger"><span class="i">☰</span>Daha fazla<span class="dot" id="appNavDot"></span></button>
@@ -11931,7 +11949,7 @@ body.app-mode #appUstBildirim{display:block}
     if (it.onAc) { try { it.onAc(); } catch (e) {} }
   }
   window.appOzelAc = function (id) { var it = window.__appEk.filter(function (x) { return x.id === id; })[0]; if (it) ozelAc(it, false); };
-  var ALT = { 'Tanzim':'Paralel demet tanzimi', 'Son Hesap':'Yan, yükseliş, BH ve uçuş süresi', 'Görev İste':'Ortak atış görevine katıl', 'Teknik Bilgiler':'Tablolar ve havan bilgileri', 'Gece Görüş':'Kırmızı, kısık ekran', 'Gece / Gündüz':'Açık veya koyu tema', 'Klasik Görünüm':'Eski ekran düzeni', 'Konvoy':'Hareketli hedefe önden atış', 'Demet':'Demet ve alan atışı', 'Aydınlatma':'Koordineli aydınlatma planı', 'Sis':'Sis perdesi planlama', 'Kutup':'Polar koordinatla hedef', 'Gözetleyici':'İleri gözetleyici düzeltmesi', '3 Ayrı':'Üç hedef birden', 'Metro':'Canlı hava ve rüzgâr', 'Düzeltmeler':'Atış sonrası düzeltme', 'Faktör':'K ve yan faktörü', 'Ortak':'Ortak atış görevi', 'Hedef Listesi':'Kayıtlı hedefler ve geçmiş', 'Atış Listesi':'Hedefleri sırala, hepsini hesapla', 'Defteri':'Gerçek isabet, faktör önerisi' };
+  var ALT = { 'Tanzim':'Paralel demet tanzimi', 'Son Hesap':'Yan, yükseliş, BH ve uçuş süresi', 'Teknik Bilgiler':'Tablolar ve havan bilgileri', 'Hata Günlüğü':'Uygulamadaki hataları gör', 'Gece Görüş':'Kırmızı, kısık ekran', 'Gece / Gündüz':'Açık veya koyu tema', 'Klasik Görünüm':'Eski ekran düzeni', 'Konvoy':'Hareketli hedefe önden atış', 'Demet':'Demet ve alan atışı', 'Aydınlatma':'Koordineli aydınlatma planı', 'Sis':'Sis perdesi planlama', 'Kutup':'Polar koordinatla hedef', 'Gözetleyici':'İleri gözetleyici düzeltmesi', '3 Ayrı':'Üç hedef birden', 'Metro':'Canlı hava ve rüzgâr', 'Düzeltmeler':'Atış sonrası düzeltme', 'Faktör':'K ve yan faktörü', 'Hedef Listesi':'Kayıtlı hedefler ve geçmiş', 'Atış Listesi':'Hedefleri sırala, hepsini hesapla', 'Defteri':'Gerçek isabet, faktör önerisi' };
   var RENK = ['#c8102e', '#d4a017', '#2f6fdb', '#1fa37a', '#8b5cf6', '#e8590c'];
   var tileSay = 0;
   function altBul(ad) { for (var k in ALT) if (ad.indexOf(k) > -1) return ALT[k]; return ''; }
@@ -11962,6 +11980,7 @@ body.app-mode #appUstBildirim{display:block}
     baslik('ARAÇLAR');
     dl.appendChild(tile('📖', 'Kullanım Kılavuzu', function () { appKapat(); if (window.kilavuzAc) kilavuzAc(); }));
     dl.appendChild(tile('📚', 'Teknik Bilgiler', function () { appKapat(); var m = el('bilgiModal'); if (m) m.style.display = 'flex'; }));
+    dl.appendChild(tile('🩺', 'Hata Günlüğü', function () { appKapat(); if (window.haisHataGoster) window.haisHataGoster(); }));
     window.__appEk.forEach(function (it) { if (!it.fn) return;
       dl.appendChild(tile(it.ikon, it.ad, function () { it.fn(); })); });
     dl.appendChild(tile('🌓', 'Gece / Gündüz', function () { if (window.toggleDarkMode) toggleDarkMode(); }));
@@ -12833,7 +12852,7 @@ body.app-mode .left-panel{padding-bottom:10px!important}
 </script>
 <style id="kaldirilanOzellikler">
 /* Ortak ekran ve harita modu kaldırıldı (arayüzde gizli) */
-#ortakUstSatir,#ortakGorevAcBtn,#ortakBildirimZilBtn,#ortakBildirimRozet,#ortakBildirimMerkezi,#ortakDurumBanner,#ortakGorevModal,#ortakYeniBildirimModal,#ortakToggle,#ortakContent,#ortakGorevAcBtnGozet,#gozetGorevBlok,#ortakBildirimBanner,#gozetIstekPanel,#ortakOnayRozetleri,#komutanAksiyonPanel,#mangaAksiyonPanel,#appUstBildirim,#appHaritaPanel,#mapCollapsible,#mapActivateBtn{display:none!important}
+#ortakUstSatir,#ortakGorevAcBtn,#ortakBildirimZilBtn,#ortakBildirimRozet,#ortakBildirimMerkezi,#ortakDurumBanner,#ortakGorevModal,#ortakYeniBildirimModal,#ortakToggle,#ortakContent,#ortakGorevAcBtnGozet,#gozetGorevBlok,#ortakBildirimBanner,#gozetIstekPanel,#ortakOnayRozetleri,#komutanAksiyonPanel,#mangaAksiyonPanel,#appUstBildirim,#mapActivateBtn{display:none!important}
 </style>
 </body>
 </html>
