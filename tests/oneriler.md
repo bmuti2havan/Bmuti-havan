@@ -1,0 +1,338 @@
+# PDF öneri listesi (otomatik, incelenmedi)
+
+Bu liste sezgiseldir. Yalnızca "yok" olanlar öneri adayıdır.
+Toplam öneri adayı: 324
+
+
+## talimname_106mm.pdf (111 başlık)
+
+- YOK: Çizelge 2-1 — 106 mm’lik Havan Günlük ve Haftalık Bakımı
+- YOK: Çizelge 2-1 — 106 mm’lik Havan Günlük ve Haftalık Bakımı (Devamı)
+- YOK: Çizelge 2-1 — 106 mm’lik Havan Günlük ve Haftalık Bakımı (Devamı)
+- YOK: Çizelge 2-2 — 120 mm’lik Havan Bakımı
+- YOK: Çizelge 2-2 — 120 mm’lik Havan Bakımı (Devamı)
+- YOK: Çizelge 3-1 — Manga Komutanı Bilgi Kartı
+- YOK: Çizelge 3-2 — 106 mm’lik Havanlarda Tutukluk Sebepleri ve Giderilmesi
+- YOK: Çizelge 3-2 — 106 mm’lik Havanlarda Tutukluk Sebepleri ve Giderilmesi (Devamı)
+- YOK: Çizelge 3-3 — 120 mm’lik Havanlarda Tutukluk Sebepleri ve Giderilmesi
+- YOK: Çizelge 3-3 — 120 mm’lik Havanlarda Tutukluk Sebepleri ve Giderilmesi
+- YOK: Çizelge 3-4 — Sınav Teçhizat ve Malzemesi
+- YOK: Çizelge 3-5 — Derecelendirme Kartı
+- YOK: Çizelge 3-6 — Sınıflandırma Notları
+- YOK: Çizelge 3-7 — Not Çizelgesi
+- YOK: Çizelge 3-8 — Not Çizelgesi
+- YOK: Çizelge 3-9 — Not Çizelgesi
+- YOK: Çizelge 3-10 — Not Çizelgesi
+- YOK: Çizelge 3-11 — Not Çizelgesi
+- YOK: Çizelge 4-1 — Ateş Emri Standartları
+- YOK: Çizelge 4-2 — Düzeltme Tanziminin Başlatılması
+- YOK: Cetvel 4-3 — 106 mm.lik Havan Mesafe Düzeltme Cetveli
+- YOK: Cetvel 4-4 — 106 mm.lik Havan Barut Hakkı Düzeltme Cetveli
+- YOK: Çizelge 4-5 — Düzeltme Tanzimi İlk Atış Komutu
+- YOK: Çizelge 4-6 — İG Düzeltmeleri
+- YOK: Çizelge 4-6 — İG Düzeltmeleri
+- YOK: Çizelge 4-7 — Düzeltme Tanzimi Sonraki Atış Komutu
+- YOK: Çizelge 4-8 — İG Düzeltmeleri
+- YOK: Çizelge 4-10 — İG Çizelge
+- YOK: Çizelge 4-10 — İG Düzeltmeleri
+- YOK: Çizelge 4-11 — SonrakiResim
+- YOK: Çizelge 4-12 — Atış Kayıt Listesi (Ön Yüz)
+- YOK: Çizelge 4-12 — Atış Kayıt Listesi (Arka Yüz)
+- YOK: Çizelge 4-13 — Paralel Demet Tanzimi Atış Komutu
+- YOK: Çizelge 4-14 — İG Düzeltmeleri
+- YOK: Çizelge 4-15 — Paralel Demet Tanzimi Atış Komutu
+- YOK: Çizelge 4-16 — İG Düzeltmeleri
+- YOK: Çizelge 4-17 — İG Tesir KARTAL
+- YOK: Çizelge 4-17 — İG Tesir Atış İsteği
+- YOK: Çizelge 4-18 — Tesir Atışı Komutu
+- YOK: Çizelge 4-19 — Kapalı Demet Tesir Atış İsteği
+- YOK: Çizelge 4-19 — Kapalı Demet Tesir Atış İsteği
+- YOK: Çizelge 4-20 — Tesir Atışı Komutu
+- YOK: Çizelge 4-21 — Açık Demet Tesir Atışı İsteği
+- YOK: Çizelge 4-22 — Açık Demet Tesir Atış Komutu
+- YOK: Çizelge 4-23 — İG İlk Atış İsteği
+- YOK: Çizelge 4-25 — İGÇizelge 4-24
+- YOK: Çizelge 4-26 — Düzeltme Tanzimi Sonraki Atış Komutu
+- YOK: Çizelge 4-26 — Düzeltme Tanzimi Sonraki Atış Komutu
+- YOK: Çizelge 4-29 — İG Düzeltmeleri
+- YOK: Çizelge 4-29 — İG Düzeltmeleri
+- YOK: Çizelge 4-30 — Düzeltme Tanzimi İlk Atış Komutu
+- YOK: Çizelge 4-31 — Resim 4-89Düzeltme  Tanzimi Sonraki Atış Komutu
+- YOK: Çizelge 4-32 — Düzeltme Tanzimi Sonraki Atış Komutu
+- YOK: Çizelge 4-32 — Düzeltme Tanzimi Sonraki Atış Komutu
+- YOK: Çizelge 4-33 — Düzeltme Tanzimi İlk Atış Komutu
+- YOK: Çizelge 4-33 — Düzeltme Tanzimi İlk Atış Komutu
+- YOK: Çizelge 4-36 — KARTAL 1 BURASI KARTAL TESİR ATIŞI     İG Atış İsteği
+- YOK: Çizelge 4-36 — Resim 4-111              İG Atış İsteği.       Resim 4-112
+- YOK: Çizelge 4-37 — İG Atış İsteği
+- YOK: Çizelge 4-37 — Resim 4-116        İG Atış İsteği.        Resim 4-117
+- YOK: Çizelge 4-38 — ATEŞ İDARE MERKEZİ                 İG Atış İsteği
+- YOK: Çizelge 4-39 — İG Atış İsteği
+- YOK: Çizelge 4-41 — KARTAL BURASI KARTAL 1,
+- YOK: Çizelge 4-43 — Ateş İsteği
+- YOK: Çizelge 4-45 — Sis Mermisi İle Ateş Açma Teknikleri
+- YOK: Çizelge 4-46 — Derhal Sis
+- YOK: Çizelge 4-47 — Derhal Sis
+- YOK: Çizelge 4-48 — Cetvel -A
+- YOK: Çizelge 4-49 — Cetvel D-1
+- YOK: Çizelge 4-50 — Cetvel D-3
+- YOK: Çizelge 4-50 — Cetvel D-3
+- YOK: Çizelge 4-51 — Cetvel-C
+- YOK: Çizelge 4-54 — İlk Hız Cetveli
+- YOK: Çizelge 4-57 — İlk Hız Cetveli
+- YOK: Çizelge 4-60 — Piyade, MekanizeAteş
+- YOK: Çizelge 4-62 — Komando ve Hava İndirme Komando Bölüklerinde ADESTİM’nin Muharebe Teşkilâtı
+- YOK: Çizelge 5-1 — Havan Birlik Komutanının Zaman Planlaması
+- YOK: Çizelge 5-2 — Havanların Taktik Kullanılması
+- YOK: Çizelge 5-3 — Silah Yeri Bilgi Kartı
+- YOK: Çizelge 5-4 — Görmeyerek Atış Kartı Örneği
+- YOK: Çizelge 5-5 — Ateş Destek İcra Matrisi
+- YOK: Çizelge 5-6 — Taarruzda Açılan Ateşler
+- YOK: Çizelge 5-7 — Savunmada Açılan Ateşler
+- YOK: Çizelge 5-8 — Konvansiyonel ve Muharebe Dışı Harekâtın Muharebe Sahası
+- YOK: Çizelge 5-9 — Kimyasal Silah Özellikleri
+- YOK: Çizelge 5-10 — İkmal Usullerinin Mukayesesi
+- YOK: Çizelge 6-1 — Ateş ve Manevra İlişkisi
+- YOK: Çizelge 6-1 — Ateş ve Manevra İlişkisi
+- YOK: Çizelge 6-2 — Ateş Destek Vasıtalarının İşlevleri
+- YOK: Çizelge 6-3 — Yakın Hava Desteğinde Kullanılan TSK Uçaklarının Özellikleri
+- YOK: Çizelge 6-4 — Taarruz Helikopterlerinin Taşıdığı Mühimmat Bilgileri
+- YOK: Çizelge 6-5 — Deniz Topçu Silahlarının Özellikleri
+- YOK: Çizelge 6-7 — Ateş Destek İcra Matrisi Açıklamalar Kısmı
+- YOK: Çizelge 6-7 — Ateş Destek İcra Matrisi Matris Kısmı (Devamı)
+- YOK: Çizelge 6-9 — Silah Cinslerine Göre Sis Etkisi
+- YOK: Çizelge 6-10 — Top ve Havanlara Ait Aydınlatma Mermilerinin Özellikleri
+- YOK: Çizelge 6-12 — Silah cinslerine Göre Aydınlatma Etkisi
+- YOK: Çizelge 6-13 — 81 mm’lik Havan Çabuk Bulma Çizelgesi
+- YOK: Çizelge 6-14 — 106 mm’lik Havan Çabuk Bulma Çizelgesi
+- YOK: Çizelge 6-15 — 120 mm’lik Havan Çabuk Bulma Çizelgesi
+- YOK: Çizelge 6-16 — Top ve Obüs Etki Alanı Çabuk Bulma Çizelgesi
+- YOK: Çizelge 6-17 — Top ve Obüs Personel Zayiatını Çabuk Bulma Çizelgesi
+- YOK: Çizelge 6-18 — Personel Hedeflerine Karşı Ortalama Etki Alanı Çapı Çizelgesi
+- YOK: Çizelge 6-19 — Mermi/Tapa Bileşenlerinin Seçimi
+
+## talimname_120mm.pdf (111 başlık)
+
+- YOK: Çizelge 2-1 — 106 mm’lik Havan Günlük ve Haftalık Bakımı
+- YOK: Çizelge 2-1 — 106 mm’lik Havan Günlük ve Haftalık Bakımı (Devamı)
+- YOK: Çizelge 2-1 — 106 mm’lik Havan Günlük ve Haftalık Bakımı (Devamı)
+- YOK: Çizelge 2-2 — 120 mm’lik Havan Bakımı
+- YOK: Çizelge 2-2 — 120 mm’lik Havan Bakımı (Devamı)
+- YOK: Çizelge 3-1 — Manga Komutanı Bilgi Kartı
+- YOK: Çizelge 3-2 — 106 mm’lik Havanlarda Tutukluk Sebepleri ve Giderilmesi
+- YOK: Çizelge 3-2 — 106 mm’lik Havanlarda Tutukluk Sebepleri ve Giderilmesi (Devamı)
+- YOK: Çizelge 3-3 — 120 mm’lik Havanlarda Tutukluk Sebepleri ve Giderilmesi
+- YOK: Çizelge 3-3 — 120 mm’lik Havanlarda Tutukluk Sebepleri ve Giderilmesi
+- YOK: Çizelge 3-4 — Sınav Teçhizat ve Malzemesi
+- YOK: Çizelge 3-5 — Derecelendirme Kartı
+- YOK: Çizelge 3-6 — Sınıflandırma Notları
+- YOK: Çizelge 3-7 — Not Çizelgesi
+- YOK: Çizelge 3-8 — Not Çizelgesi
+- YOK: Çizelge 3-9 — Not Çizelgesi
+- YOK: Çizelge 3-10 — Not Çizelgesi
+- YOK: Çizelge 3-11 — Not Çizelgesi
+- YOK: Çizelge 4-1 — Ateş Emri Standartları
+- YOK: Çizelge 4-2 — Düzeltme Tanziminin Başlatılması
+- YOK: Cetvel 4-3 — 106 mm.lik Havan Mesafe Düzeltme Cetveli
+- YOK: Cetvel 4-4 — 106 mm.lik Havan Barut Hakkı Düzeltme Cetveli
+- YOK: Çizelge 4-5 — Düzeltme Tanzimi İlk Atış Komutu
+- YOK: Çizelge 4-6 — İG Düzeltmeleri
+- YOK: Çizelge 4-6 — İG Düzeltmeleri
+- YOK: Çizelge 4-7 — Düzeltme Tanzimi Sonraki Atış Komutu
+- YOK: Çizelge 4-8 — İG Düzeltmeleri
+- YOK: Çizelge 4-10 — İG Çizelge
+- YOK: Çizelge 4-10 — İG Düzeltmeleri
+- YOK: Çizelge 4-11 — SonrakiResim
+- YOK: Çizelge 4-12 — Atış Kayıt Listesi (Ön Yüz)
+- YOK: Çizelge 4-12 — Atış Kayıt Listesi (Arka Yüz)
+- YOK: Çizelge 4-13 — Paralel Demet Tanzimi Atış Komutu
+- YOK: Çizelge 4-14 — İG Düzeltmeleri
+- YOK: Çizelge 4-15 — Paralel Demet Tanzimi Atış Komutu
+- YOK: Çizelge 4-16 — İG Düzeltmeleri
+- YOK: Çizelge 4-17 — İG Tesir KARTAL
+- YOK: Çizelge 4-17 — İG Tesir Atış İsteği
+- YOK: Çizelge 4-18 — Tesir Atışı Komutu
+- YOK: Çizelge 4-19 — Kapalı Demet Tesir Atış İsteği
+- YOK: Çizelge 4-19 — Kapalı Demet Tesir Atış İsteği
+- YOK: Çizelge 4-20 — Tesir Atışı Komutu
+- YOK: Çizelge 4-21 — Açık Demet Tesir Atışı İsteği
+- YOK: Çizelge 4-22 — Açık Demet Tesir Atış Komutu
+- YOK: Çizelge 4-23 — İG İlk Atış İsteği
+- YOK: Çizelge 4-25 — İGÇizelge 4-24
+- YOK: Çizelge 4-26 — Düzeltme Tanzimi Sonraki Atış Komutu
+- YOK: Çizelge 4-26 — Düzeltme Tanzimi Sonraki Atış Komutu
+- YOK: Çizelge 4-29 — İG Düzeltmeleri
+- YOK: Çizelge 4-29 — İG Düzeltmeleri
+- YOK: Çizelge 4-30 — Düzeltme Tanzimi İlk Atış Komutu
+- YOK: Çizelge 4-31 — Resim 4-89Düzeltme  Tanzimi Sonraki Atış Komutu
+- YOK: Çizelge 4-32 — Düzeltme Tanzimi Sonraki Atış Komutu
+- YOK: Çizelge 4-32 — Düzeltme Tanzimi Sonraki Atış Komutu
+- YOK: Çizelge 4-33 — Düzeltme Tanzimi İlk Atış Komutu
+- YOK: Çizelge 4-33 — Düzeltme Tanzimi İlk Atış Komutu
+- YOK: Çizelge 4-36 — KARTAL 1 BURASI KARTAL TESİR ATIŞI     İG Atış İsteği
+- YOK: Çizelge 4-36 — Resim 4-111              İG Atış İsteği.       Resim 4-112
+- YOK: Çizelge 4-37 — İG Atış İsteği
+- YOK: Çizelge 4-37 — Resim 4-116        İG Atış İsteği.        Resim 4-117
+- YOK: Çizelge 4-38 — ATEŞ İDARE MERKEZİ                 İG Atış İsteği
+- YOK: Çizelge 4-39 — İG Atış İsteği
+- YOK: Çizelge 4-41 — KARTAL BURASI KARTAL 1,
+- YOK: Çizelge 4-43 — Ateş İsteği
+- YOK: Çizelge 4-45 — Sis Mermisi İle Ateş Açma Teknikleri
+- YOK: Çizelge 4-46 — Derhal Sis
+- YOK: Çizelge 4-47 — Derhal Sis
+- YOK: Çizelge 4-48 — Cetvel -A
+- YOK: Çizelge 4-49 — Cetvel D-1
+- YOK: Çizelge 4-50 — Cetvel D-3
+- YOK: Çizelge 4-50 — Cetvel D-3
+- YOK: Çizelge 4-51 — Cetvel-C
+- YOK: Çizelge 4-54 — İlk Hız Cetveli
+- YOK: Çizelge 4-57 — İlk Hız Cetveli
+- YOK: Çizelge 4-60 — Piyade, MekanizeAteş
+- YOK: Çizelge 4-62 — Komando ve Hava İndirme Komando Bölüklerinde ADESTİM’nin Muharebe Teşkilâtı
+- YOK: Çizelge 5-1 — Havan Birlik Komutanının Zaman Planlaması
+- YOK: Çizelge 5-2 — Havanların Taktik Kullanılması
+- YOK: Çizelge 5-3 — Silah Yeri Bilgi Kartı
+- YOK: Çizelge 5-4 — Görmeyerek Atış Kartı Örneği
+- YOK: Çizelge 5-5 — Ateş Destek İcra Matrisi
+- YOK: Çizelge 5-6 — Taarruzda Açılan Ateşler
+- YOK: Çizelge 5-7 — Savunmada Açılan Ateşler
+- YOK: Çizelge 5-8 — Konvansiyonel ve Muharebe Dışı Harekâtın Muharebe Sahası
+- YOK: Çizelge 5-9 — Kimyasal Silah Özellikleri
+- YOK: Çizelge 5-10 — İkmal Usullerinin Mukayesesi
+- YOK: Çizelge 6-1 — Ateş ve Manevra İlişkisi
+- YOK: Çizelge 6-1 — Ateş ve Manevra İlişkisi
+- YOK: Çizelge 6-2 — Ateş Destek Vasıtalarının İşlevleri
+- YOK: Çizelge 6-3 — Yakın Hava Desteğinde Kullanılan TSK Uçaklarının Özellikleri
+- YOK: Çizelge 6-4 — Taarruz Helikopterlerinin Taşıdığı Mühimmat Bilgileri
+- YOK: Çizelge 6-5 — Deniz Topçu Silahlarının Özellikleri
+- YOK: Çizelge 6-7 — Ateş Destek İcra Matrisi Açıklamalar Kısmı
+- YOK: Çizelge 6-7 — Ateş Destek İcra Matrisi Matris Kısmı (Devamı)
+- YOK: Çizelge 6-9 — Silah Cinslerine Göre Sis Etkisi
+- YOK: Çizelge 6-10 — Top ve Havanlara Ait Aydınlatma Mermilerinin Özellikleri
+- YOK: Çizelge 6-12 — Silah cinslerine Göre Aydınlatma Etkisi
+- YOK: Çizelge 6-13 — 81 mm’lik Havan Çabuk Bulma Çizelgesi
+- YOK: Çizelge 6-14 — 106 mm’lik Havan Çabuk Bulma Çizelgesi
+- YOK: Çizelge 6-15 — 120 mm’lik Havan Çabuk Bulma Çizelgesi
+- YOK: Çizelge 6-16 — Top ve Obüs Etki Alanı Çabuk Bulma Çizelgesi
+- YOK: Çizelge 6-17 — Top ve Obüs Personel Zayiatını Çabuk Bulma Çizelgesi
+- YOK: Çizelge 6-18 — Personel Hedeflerine Karşı Ortalama Etki Alanı Çapı Çizelgesi
+- YOK: Çizelge 6-19 — Mermi/Tapa Bileşenlerinin Seçimi
+
+## talimname_81mm.pdf (123 başlık)
+
+- YOK: Çizelge 3-1 — 81 mm’lik Havanın Muhtelif Mühimmat Cinsleri
+- YOK: Çizelge 4-1 — Manga Komutanı Bilgi Kartı
+- YOK: Çizelge 4-2 — Sınav Teçhizat ve Malzemesi
+- YOK: Çizelge 4-3 — Derecelendirme Kartı
+- YOK: Çizelge 4-4 — Sınıflandırma Notları
+- YOK: Çizelge 4-5 — Birinci İstasyon Derecelendirme Notu
+- YOK: Çizelge 4-6 — İkinci İstasyon Derecelendirme Notu
+- YOK: Çizelge 4-7 — Üçüncü İstasyon Derecelendirme Notu
+- YOK: Çizelge 4-8 — Dördüncü İstasyon Derecelendirme Notu
+- YOK: Çizelge 4-9 — Beşinci İstasyon Derecelendirme Notu
+- YOK: Çizelge 5-1 — gözetleme yerinin fayda ve mahzurları aşağıdadır (Çizelge 5-1; Şekil 5-1)
+- YOK: Çizelge 5-1 — Şekil Yerinin
+- YOK: Çizelge 5-2 — Hedef Yerinin Tespitinde Kullanılacak En Yakın Değerler
+- YOK: Çizelge 5-3 — ŞekilElemanları
+- YOK: Çizelge 5-4 — Gözetleyici Kayıt Formu
+- YOK: Çizelge 5-5 — Ek Bilgiler
+- YOK: Çizelge 5-6 — Kutbi Koordinat Yöntemi İle Tesir Atışı
+- YOK: Çizelge 5-7 — Grid Koordinat İle Tanzim Atışı
+- YOK: Çizelge 5-8 — Belli Noktadan Kaydırma Yöntemi İle Tanzim Atışı
+- YOK: Çizelge 5-9 — Sındırma ve Derhâl Sındırma Atışına Örnek Ateş İsteği
+- YOK: Çizelge 5-10 — Mermi / Tapa Bileşenlerinin Seçimi
+- YOK: Çizelge 5-11 — En Yakın Değerler
+- YOK: Çizelge 5-12 — Düzeltme Sırası ve Düzeltmelerin Tamamlanacağı En Yakın Değerler
+- YOK: Çizelge 5-13 — Yan Düzeltmesinin Bulunması
+- YOK: Çizelge 5-14 — Paralanma Yüksekliği Düzeltmesinin Bulunması
+- YOK: Çizelge 5-15 — Sonraki Düzeltmeler
+- YOK: Çizelge 5-17 — Kısaltılmış Düzeltme Tanzimi
+- YOK: Çizelge 5-18 — Muhtelif Mesafe Düzeltmeleri
+- YOK: Çizelge 5-19 — İhtiraklı Tapa İle Tanzimin Sona Erdirilmesi
+- YOK: Çizelge 5-20 — Tesir Atışı Sonuçlarının Değerlendirilmesi
+- YOK: Çizelge 5-21 — Gözetleyici Gözlemlerinin Bildirilmesi
+- YOK: Çizelge 5-22 — Havan Aydınlatma Mermilerinin Özellikleri
+- YOK: Çizelge 5-23 — Havan Mermilerinin Sis Yetenekleri ve Etkileri
+- YOK: Çizelge 5-24 — Sis Mermisi İle Ateş Açma Teknikleri
+- YOK: Çizelge 5-25 — Hava Koşulları ve Sise Etkileri
+- YOK: Çizelge 5-26 — Rüzgâr Cetveli
+- YOK: Çizelge 5-27 — Baraj Genişlikleri
+- YOK: Çizelge 5-28 — Acele Hallerde Ateş İsteği
+- YOK: Çizelge 6-1 — Havan Kısmı Ateş Emri Standartları
+- YOK: Çizelge 6-1 — Düzeltme Tanziminin Başlatılması
+- YOK: Çizelge 6-2 — Düzeltme Tanzimi İlk Atış Komutu
+- YOK: Çizelge 6-2 — Düzeltme Tanzimi İlk Atış Komutu
+- YOK: Çizelge 6-3 — İG Düzeltmeleri
+- YOK: Çizelge 6-3 — İG Düzeltmeleri
+- YOK: Çizelge 6-4 — Düzeltme Tanzimi Sonraki Atış Komutu
+- YOK: Çizelge 6-4 — Düzeltme Tanzimi Sonraki Atış Komutu
+- YOK: Çizelge 6-7 — İG Düzeltmeleri
+- YOK: Çizelge 6-7 — İG Düzeltmeleri
+- YOK: Çizelge 6-8 — Sonraki Atış Komutu
+- YOK: Çizelge 6-9 — Atış Kayıt Listesi (Ön Yüz)
+- YOK: Çizelge 6-9 — Atış Kayıt Listesi (Arka Yüz)
+- YOK: Çizelge 6-10 — Paralel Demet Tanzimi Atış Komutu
+- YOK: Çizelge 6-11 — İG Düzeltmeleri
+- YOK: Çizelge 6-12 — Ateş açma zamanı           Komutumla,
+- YOK: Çizelge 6-12 — Paralel Demet   Tanzimi
+- YOK: Çizelge 6-13 — İG Düzeltmeleri
+- YOK: Çizelge 6-14 — İG Tesir Atış İsteği
+- YOK: Çizelge 6-15 — Tesir Atışı Komutu
+- YOK: Çizelge 6-16 — Kapalı Demet Tesir Atış İsteği
+- YOK: Çizelge 6-17 — Tesir Atışı Komutu
+- YOK: Çizelge 6-18 — Açık Demet Tesir Atışı İsteği
+- YOK: Çizelge 6-19 — Açık Demet Tesir Atış Komutu
+- YOK: Çizelge 6-20 — İG İlk Atış İsteği
+- YOK: Çizelge 6-21 — Düzeltme Tanzimi İlk Atış Komutu
+- YOK: Çizelge 6-22 — İG Düzeltmeleri
+- YOK: Çizelge 6-23 — Düzeltme Tanzimi Sonraki Atış Komutu
+- YOK: Çizelge 6-23 — Düzeltme Tanzimi Sonraki Atış Komutu
+- YOK: Çizelge 6-26 — İG Düzeltmeleri
+- YOK: Çizelge 6-26 — İG Düzeltmeleri
+- YOK: Çizelge 6-27 — Düzeltme Tanzimi İlk Atış Komutu. Komutu Tekrarlayacak ve
+- YOK: Çizelge 6-27 — Düzeltme Tanzimi İlk Atış Komutu
+- YOK: Çizelge 6-28 — Düzeltme Tanzimi Sonraki Atış Komutu
+- YOK: Çizelge 6-29 — Düzeltme Tanzimi Sonraki Atış Komutu
+- YOK: Çizelge 6-30 — İG Atış İsteği
+- YOK: Çizelge 6-31 — İG Atış İsteği
+- YOK: Çizelge 6-32 — İG Atış 6-120
+- YOK: Çizelge 6-33 — İG Atış İsteği
+- YOK: Çizelge 6-35 — KARTAL BURASI KARTAL 1,
+- YOK: Çizelge 6-37 — Ateş İsteği
+- YOK: Çizelge 6-39 — Sis Mermisi İle Ateş Açma Teknikleri
+- YOK: Çizelge 6-40 — Derhâl Sis
+- YOK: Çizelge 6-41 — Derhâl Sis
+- YOK: Çizelge 6-42 — 81 mm’lik Havan Metro Esasları Düzeltme Listesi
+- YOK: Çizelge 6-44 — Cetvel-D-1
+- YOK: Çizelge 6-45 — Cetvel-D-3
+- YOK: Çizelge 6-45 — Cetvel-D-3
+- YOK: Çizelge 6-46 — Cetvel-C
+- YOK: Çizelge 6-46 — (I)   Barut ısısı      Cetvel-C
+- YOK: Çizelge 6-47 — Cetvel F
+- YOK: Çizelge 6-48 — Cetvel F
+- YOK: Çizelge 6-49 — 81 mm’lik Havan Metro Esasları Düzeltme Listesi
+- YOK: Çizelge 7-1 — Kıta Sevk ve İdare Usulü
+- YOK: Çizelge 7-2 — Havan Birlik Komutanının Zaman Planlaması
+- YOK: Çizelge 7-3 — Silah Yeri Bilgi Kartı
+- YOK: Çizelge 7-4 — Görmeyerek Atış Kartı Örneği
+- YOK: Çizelge 7-5 — Ateş Destek İcra Matrisi
+- YOK: Çizelge 7-6 — Taarruzda Açılan Ateşler
+- YOK: Çizelge 7-7 — Savunmada Açılan Ateşler
+- YOK: Çizelge 7-8 — Konvansiyonel ve Muharebe Dışı Harekâtın Muharebe Sahası
+- YOK: Çizelge 7-9 — Kimyasal Silah Özellikleri
+- YOK: Çizelge 7-10 — İkmal Usullerinin Mukayesesi
+- YOK: Çizelge 8-1 — Ateş ve Manevra İlişkisi
+- YOK: Çizelge 8-1 — Ateş ve Manevra İlişkisi
+- YOK: Çizelge 8-2 — Ateş Destek Vasıtalarının İşlevleri
+- YOK: Çizelge 8-4 — Ateş Destek İcra Matrisi Açıklamalar Kısmı
+- YOK: Çizelge 8-4 — Ateş Destek İcra Matrisi Matris Kısmı (Devamı)
+- YOK: Çizelge 8-5 — Mknz.P.Tk. Bölgesinde Kullanılması Muhtemel
+- YOK: Çizelge 8-7 — (1) Genel: Sis, düşmanın
+- YOK: Çizelge 8-7 — Havanlara Ait8-41
+- YOK: Çizelge 8-8 — Sis Etkisi
+- YOK: Çizelge 8-9 — Havanlara Ait Aydınlatma Mermilerinin Özellikleri
+- YOK: Çizelge 8-10 — Aydınlatma Etkisi
+- YOK: Çizelge 8-11 — 81 mm’lik Havan Çabuk Bulma Çizelgesi
+- YOK: Çizelge 8-12 — 106 mm’lik Havan Çabuk Bulma Çizelgesi
+- YOK: Çizelge 8-13 — 120 mm’lik Havan Çabuk Bulma Çizelgesi
+- YOK: Çizelge 8-14 — Mermi/Tapa Bileşenlerinin Seçimi

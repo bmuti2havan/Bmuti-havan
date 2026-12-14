@@ -62,6 +62,20 @@ const near = (a, b, t) => Math.abs(a - b) <= t;
   say(near(s.r.bhDec, 17.5, 0.01) && near(s.r.ucusSuresi, 29.1, 0.05) && near(s.r.tabiiYan, 40.1, 0.05), `106 @3000: ${JSON.stringify(s.r)}`);
   say(near(Math.abs(s.c), 200, 1) && near(Math.abs(s.c2), 70, 1), `106 Cetvel 4-3: 3000m/300→200, 1500m/100→70; uygulama ${s.c}, ${s.c2}`);
 
+  // 6) 106 mm Çizelge 4-58 tüm satırlar (golden106.json, talimname_106mm.pdf)
+  const g106 = require('./golden106.json').cizelge_4_58;
+  const a106 = await p.evaluate((ms) => ms.map(m => { try { const r = get106DataOnlyBH(m); return r ? { bh: r.bhDec, ucus: r.ucusSuresi, tabii: r.tabiiYan } : null; } catch (e) { return null; } }), g106.map(r => r.mesafe));
+  g106.forEach((g, i) => { const a = a106[i];
+    say(!!a && near(a.bh, g.bh, 0.001) && near(a.ucus, g.ucus, 0.05) && near(a.tabii, g.tabii, 0.05),
+      `106 Çizelge 4-58 ${g.mesafe} m: kitap BH ${g.bhText}/${g.ucus}/${g.tabii}, uygulama ${JSON.stringify(a)}`); });
+
+  // 7) 120 mm: talimname_120mm.pdf şu an 106 mm dosyasıyla aynı (md5 eşit); altın veri üretilmedi.
+  // 8) Sürüm tutarlılığı: index.html'deki HAIS_SURUM ve sw.js önbellek adı aynı olmalı
+  const fs = require('fs');
+  const sw = (fs.readFileSync(path.resolve(__dirname, '../sw.js'), 'utf8').match(/const CACHE = '([^']+)'/) || [])[1];
+  const ih = (fs.readFileSync(path.resolve(__dirname, '../index.html'), 'utf8').match(/window\.HAIS_SURUM='([^']+)'/) || [])[1];
+  say(!!sw && sw === ih, `Sürüm uyuşmazlığı: sw.js=${sw} index.html=${ih}`);
+
   say(errs.length === 0, 'Sayfa hataları: ' + errs.join(' | '));
   console.log(`\n${ok} geçti, ${fail} kaldı`);
   await b.close();

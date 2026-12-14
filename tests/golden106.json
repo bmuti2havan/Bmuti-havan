@@ -1,0 +1,133 @@
+{
+ "kaynak": "talimname_106mm.pdf, Çizelge 4-58 (sayfa 4-208), KKT 315-30",
+ "cizelge_4_58": [
+  {
+   "mesafe": 2830,
+   "bh": 16.5,
+   "ucus": 28.2,
+   "tabii": 39.1,
+   "ruzgar": 0.9,
+   "bhText": "16 4/8"
+  },
+  {
+   "mesafe": 2850,
+   "bh": 16.625,
+   "ucus": 28.3,
+   "tabii": 39.2,
+   "ruzgar": 0.9,
+   "bhText": "16 5/8"
+  },
+  {
+   "mesafe": 2870,
+   "bh": 16.75,
+   "ucus": 28.4,
+   "tabii": 39.3,
+   "ruzgar": 0.9,
+   "bhText": "16 6/8"
+  },
+  {
+   "mesafe": 2890,
+   "bh": 16.875,
+   "ucus": 28.5,
+   "tabii": 39.4,
+   "ruzgar": 0.9,
+   "bhText": "16 7/8"
+  },
+  {
+   "mesafe": 2910,
+   "bh": 17.0,
+   "ucus": 28.6,
+   "tabii": 39.6,
+   "ruzgar": 0.9,
+   "bhText": "17"
+  },
+  {
+   "mesafe": 2930,
+   "bh": 17.125,
+   "ucus": 28.7,
+   "tabii": 39.7,
+   "ruzgar": 0.9,
+   "bhText": "17 1/8"
+  },
+  {
+   "mesafe": 2950,
+   "bh": 17.25,
+   "ucus": 28.8,
+   "tabii": 39.8,
+   "ruzgar": 0.9,
+   "bhText": "17 2/8"
+  },
+  {
+   "mesafe": 2970,
+   "bh": 17.375,
+   "ucus": 29.0,
+   "tabii": 40.0,
+   "ruzgar": 0.9,
+   "bhText": "17 3/8"
+  },
+  {
+   "mesafe": 3000,
+   "bh": 17.5,
+   "ucus": 29.1,
+   "tabii": 40.1,
+   "ruzgar": 0.9,
+   "bhText": "17 4/8"
+  },
+  {
+   "mesafe": 3020,
+   "bh": 17.625,
+   "ucus": 29.2,
+   "tabii": 40.2,
+   "ruzgar": 0.9,
+   "bhText": "17 5/8"
+  },
+  {
+   "mesafe": 3040,
+   "bh": 17.75,
+   "ucus": 29.3,
+   "tabii": 40.4,
+   "ruzgar": 0.9,
+   "bhText": "17 6/8"
+  },
+  {
+   "mesafe": 3060,
+   "bh": 17.875,
+   "ucus": 29.4,
+   "tabii": 40.5,
+   "ruzgar": 0.9,
+   "bhText": "17 7/8"
+  },
+  {
+   "mesafe": 3080,
+   "bh": 18.0,
+   "ucus": 29.5,
+   "tabii": 40.6,
+   "ruzgar": 0.9,
+   "bhText": "18"
+  },
+  {
+   "mesafe": 3100,
+   "bh": 18.125,
+   "ucus": 29.6,
+   "tabii": 40.8,
+   "ruzgar": 0.9,
+   "bhText": "18 1/8"
+  },
+  {
+   "mesafe": 3120,
+   "bh": 18.25,
+   "ucus": 29.8,
+   "tabii": 40.9,
+   "ruzgar": 0.9,
+   "bhText": "18 2/8"
+  },
+  {
+   "mesafe": 3150,
+   "bh": 18.375,
+   "ucus": 29.9,
+   "tabii": 41.0,
+   "ruzgar": 0.9,
+   "bhText": "18 3/8"
+  }
+ ]
+}

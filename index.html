@@ -25,18 +25,20 @@
   window.addEventListener('load',function(){setTimeout(function(){yaz(CRASH_KEY,0);},3000);});
   window.haisHataGunlugu=function(){return oku(LOG_KEY,[]);};
   window.haisHataTemizle=function(){yaz(LOG_KEY,[]);};
+  window.HAIS_SURUM='hais-v89';
   window.haisHataGoster=function(){
     var eski=document.getElementById('haisHataOv'); if(eski) eski.remove();
     var ov=document.createElement('div'); ov.id='haisHataOv';
     ov.style.cssText='position:fixed;inset:0;z-index:9700;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:14px;';
     var kutu=document.createElement('div');
     kutu.style.cssText='background:#fff;color:#111;border-radius:12px;max-width:520px;width:100%;max-height:85vh;display:flex;flex-direction:column;padding:14px;';
-    var baslik=document.createElement('div'); baslik.textContent='🩺 Hata Günlüğü'; baslik.style.cssText='font-weight:800;font-size:1.05rem;margin-bottom:8px;';
+    var baslik=document.createElement('div'); baslik.textContent='🩺 Hata Günlüğü · sürüm '+window.HAIS_SURUM; baslik.style.cssText='font-weight:800;font-size:1.05rem;margin-bottom:8px;';
     var pre=document.createElement('pre'); pre.style.cssText='flex:1;overflow:auto;font-size:.75rem;white-space:pre-wrap;background:#f3f4f6;padding:8px;border-radius:8px;margin:0;';
     var g=window.haisHataGunlugu();
     pre.textContent = g.length ? g.slice().reverse().map(function(x){return String(x.t).replace('T',' ').slice(0,19)+'  ['+x.tur+']\n'+x.mesaj;}).join('\n\n') : 'Kayıt yok. Uygulama sorunsuz çalışıyor.';
     var alt=document.createElement('div'); alt.style.cssText='display:flex;gap:8px;margin-top:10px;justify-content:flex-end;';
     function btn(t,f){var b=document.createElement('button'); b.textContent=t; b.style.cssText='padding:8px 14px;border-radius:8px;border:0;font-weight:700;cursor:pointer;'; b.onclick=f; return b;}
+    alt.appendChild(btn('Kopyala', function(){ var m=pre.textContent; var yaz=function(){ alert('Kopyalandı.'); }; if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(m).then(yaz, function(){ alert('Kopyalanamadı.'); }); } else { alert('Bu tarayıcıda kopyalama desteklenmiyor.'); } }));
     alt.appendChild(btn('Temizle', function(){ window.haisHataTemizle(); pre.textContent='Kayıtlar temizlendi.'; }));
     alt.appendChild(btn('Kapat', function(){ ov.remove(); }));
     kutu.appendChild(baslik); kutu.appendChild(pre); kutu.appendChild(alt); ov.appendChild(kutu);
