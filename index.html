@@ -2753,6 +2753,7 @@ input:focus, select:focus, textarea:focus {
             </div>
           </div>
         </div>
+        <button type="button" id="mapOfflineBtn" onclick="indirCevrimdisi()" style="display:block;width:100%;margin-top:8px;min-height:44px;padding:10px 12px;border:0;border-radius:var(--r);background:#12315c;color:#fff;font-weight:800;font-size:.9rem;font-family:inherit;cursor:pointer;">🛰️ Çevrimdışı İndir (30 km)</button>
         <div id="mapStatus" style="font-size:.68rem;color:var(--c-muted);margin-top:4px;font-family:'DM Mono',monospace;min-height:16px;"></div>
 
         <!-- ALT SONUÇ PANELİ -->
@@ -12400,6 +12401,7 @@ body.gece-gorus #gvKirmizi,body.gece-gorus #gvKarart{display:block}
     }).catch(function () { alert('Önbellek açılamadı.'); });
   }
   window.__appEk.push({ id: 'cevrimdisiSat', ikon: '🛰️', ad: '30 km Çevrimdışı Harita', fn: indirCevrimdisi });
+  window.indirCevrimdisi = indirCevrimdisi;
 })();
 </script>
 <style>
