@@ -12,7 +12,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
     e.waitUntil(
         caches.keys().then(keys =>
-            Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+            Promise.all(keys.filter(k => k !== CACHE && k !== 'hais-offline-sat').map(k => caches.delete(k)))
         )
     );
     self.clients.claim();
@@ -20,6 +20,14 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
     var url = new URL(e.request.url);
+
+    // Çevrimdışı uydu karoları — önce önbellek (indirilmiş bölgeler), yoksa ağ
+    if (url.hostname.includes('tiles.maps.eox.at')) {
+        e.respondWith(
+            caches.open('hais-offline-sat').then(c => c.match(e.request)).then(r => r || fetch(e.request).catch(() => new Response('', {status:503})))
+        );
+        return;
+    }
 
     // Tile ve API istekleri — network first, cache yok (canlı veri)
     if (url.hostname.includes('arcgisonline') ||

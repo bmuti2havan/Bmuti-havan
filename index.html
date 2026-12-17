@@ -8654,6 +8654,10 @@ Mesafe düzeltmesi: ${metro.toplamM >= 0 ? '+' : ''}${metro.toplamM} m\n`;
                 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
                 { maxZoom:19, attribution:'Esri World Imagery' }
             ),
+            'Uydu (Çevrimdışı)': L.tileLayer(
+                'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/GoogleMapsCompatible/{z}/{y}/{x}.jpg',
+                { maxZoom:18, maxNativeZoom:15, attribution:'EOxCloudless (Contains modified Copernicus Sentinel data 2020)' }
+            ),
             'Harita (OSM)': L.tileLayer(
                 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
                 { maxZoom:19, attribution:'OpenStreetMap' }
@@ -12343,6 +12347,59 @@ body.gece-gorus #gvKirmizi,body.gece-gorus #gvKarart{display:block}
   function eldivenUygula(a) { document.body.classList.toggle('eldiven', a); try { localStorage.setItem(EK, a ? '1' : '0'); } catch (e) {} }
   try { if (localStorage.getItem(EK) === '1') eldivenUygula(true); } catch (e) {}
   window.__appEk.push({ id: 'eldiven', ikon: '🧤', ad: 'Eldiven Modu', fn: function () { eldivenUygula(!document.body.classList.contains('eldiven')); } });
+
+  // ═════════════ 10: 30 KM ÇEVRİMDIŞI UYDU HARİTASI ═════════════
+  var OF_CACHE = 'hais-offline-sat';
+  var OF_R = 30;                       // km yarıçap
+  var OF_Z = [10, 11, 12, 13, 14, 15]; // indirilen yakınlaştırma seviyeleri
+  function ofUrl(z, x, y) { return 'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/GoogleMapsCompatible/' + z + '/' + y + '/' + x + '.jpg'; }
+  function ofHaversine(la1, lo1, la2, lo2) {
+    var R = 6371, r = Math.PI / 180, dLa = (la2 - la1) * r, dLo = (lo2 - lo1) * r;
+    var a = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(la1 * r) * Math.cos(la2 * r) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
+    return 2 * R * Math.asin(Math.sqrt(a));
+  }
+  function ofKarolar(lat, lon, km) {
+    var liste = [];
+    OF_Z.forEach(function (z) {
+      var n = Math.pow(2, z);
+      var dLat = km / 111.32, dLon = km / (111.32 * Math.cos(lat * Math.PI / 180));
+      var x1 = Math.floor((lon - dLon + 180) / 360 * n), x2 = Math.floor((lon + dLon + 180) / 360 * n);
+      function Yk(a) { var r = a * Math.PI / 180; return Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n); }
+      var y1 = Yk(lat + dLat), y2 = Yk(lat - dLat);
+      for (var x = x1; x <= x2; x++) for (var y = y1; y <= y2; y++) {
+        var cLon = (x + 0.5) / n * 360 - 180;
+        var cLat = Math.atan(Math.sinh(Math.PI * (1 - 2 * (y + 0.5) / n))) * 180 / Math.PI;
+        if (ofHaversine(lat, lon, cLat, cLon) <= km) liste.push(ofUrl(z, x, y));
+      }
+    });
+    return liste;
+  }
+  function ofDurumYaz(t) {
+    var d = document.getElementById('ofDurum');
+    if (!d) { d = document.createElement('div'); d.id = 'ofDurum'; d.style.cssText = 'position:fixed;left:10px;right:10px;bottom:12px;z-index:99999;background:#12315c;color:#fff;padding:10px 12px;border-radius:10px;font:600 .85rem system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.4)'; document.body.appendChild(d); }
+    d.textContent = t;
+    return d;
+  }
+  function indirCevrimdisi() {
+    if (!('caches' in window)) { alert('Bu tarayıcı çevrimdışı önbelleği desteklemiyor.'); return; }
+    if (!window._map) { alert('Önce haritayı açın.'); return; }
+    var mrk = _map.getCenter();
+    var liste = ofKarolar(mrk.lat, mrk.lng, OF_R);
+    if (!confirm('Haritadaki merkez: ' + mrk.lat.toFixed(4) + ', ' + mrk.lng.toFixed(4) + '\n' + OF_R + ' km çevresi için ' + liste.length + ' karo (yaklaşık ' + Math.round(liste.length * 0.015) + ' MB) indirilecek. Devam edilsin mi?')) return;
+    caches.open(OF_CACHE).then(function (c) {
+      var idx = 0, ok = 0, hata = 0, toplam = liste.length, d = ofDurumYaz('Harita indiriliyor: 0 / ' + toplam);
+      function bitir() { d.textContent = 'Tamamlandı: ' + ok + ' karo kaydedildi' + (hata ? ', ' + hata + ' karo alınamadı (tekrar deneyin)' : '') + '.'; setTimeout(function () { d.remove(); }, 6000); }
+      function al() {
+        if (idx >= toplam) { if (ok + hata === toplam) bitir(); return; }
+        var u = liste[idx++];
+        fetch(u, { mode: 'cors' }).then(function (r) { if (!r.ok) throw new Error('http'); return c.put(u, r); })
+          .then(function () { ok++; }, function () { hata++; })
+          .then(function () { d.textContent = 'Harita indiriliyor: ' + (ok + hata) + ' / ' + toplam; if (ok + hata === toplam) bitir(); else al(); });
+      }
+      for (var k = 0; k < 6; k++) al();
+    }).catch(function () { alert('Önbellek açılamadı.'); });
+  }
+  window.__appEk.push({ id: 'cevrimdisiSat', ikon: '🛰️', ad: '30 km Çevrimdışı Harita', fn: indirCevrimdisi });
 })();
 </script>
 <style>
