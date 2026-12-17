@@ -12337,8 +12337,29 @@ body.gece-gorus #gvKirmizi,body.gece-gorus #gvKarart{display:block}
   function geceUygula(a) { document.body.classList.toggle('gece-gorus', a); try { localStorage.setItem(GK, a ? '1' : '0'); } catch (e) {} }
   try { if (localStorage.getItem(GK) === '1') geceUygula(true); } catch (e) {}
   window.__appEk.push({ id: 'geceGorus', ikon: '🔴', ad: 'Gece Görüş', fn: function () { geceUygula(!document.body.classList.contains('gece-gorus')); } });
+
+  // ═════════════ 9: ELDİVEN MODU (büyük dokunma hedefleri) ═════════════
+  var EK = 'hais_eldiven';
+  function eldivenUygula(a) { document.body.classList.toggle('eldiven', a); try { localStorage.setItem(EK, a ? '1' : '0'); } catch (e) {} }
+  try { if (localStorage.getItem(EK) === '1') eldivenUygula(true); } catch (e) {}
+  window.__appEk.push({ id: 'eldiven', ikon: '🧤', ad: 'Eldiven Modu', fn: function () { eldivenUygula(!document.body.classList.contains('eldiven')); } });
 })();
 </script>
+<style>
+/* Eldiven modu: dokunma hedefleri ve kaydırıcılar büyür, aralar açılır */
+body.eldiven button,
+body.eldiven .tile,
+body.eldiven select,
+body.eldiven input:not([type="range"]):not([type="checkbox"]):not([type="radio"]) { min-height:48px; }
+body.eldiven button { min-width:48px; font-size:1rem; padding-left:12px; padding-right:12px; }
+body.eldiven #appDiger .tile { min-height:56px; margin-bottom:10px; }
+body.eldiven input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+body.eldiven select, body.eldiven textarea { font-size:1.05rem; }
+body.eldiven input[type="range"] { height:44px; }
+body.eldiven input[type="range"]::-webkit-slider-thumb { width:34px; height:34px; }
+body.eldiven input[type="range"]::-moz-range-thumb { width:34px; height:34px; }
+body.eldiven input[type="checkbox"], body.eldiven input[type="radio"] { width:26px; height:26px; }
+</style>
 <!-- ═══ ARAYÜZ 2: dev sonuç rakamları · sade ana ekran · sabit HESAPLA · harita atış hattı ═══ -->
 <style>
 /* 1 — Sonuç: dev rakamlar */
