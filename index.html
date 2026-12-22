@@ -2154,6 +2154,13 @@ input:focus, select:focus, textarea:focus {
     </div>
     <div id="haisImza"><span class="yd">★</span>P.Uzm.Çvş Burak MUTİ<span class="yd">★</span></div>
     <div style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;flex-wrap:wrap;">
+      <button id="netToggleBtn" type="button" onclick="haisNetToggle()"
+        style="background:rgba(255,255,255,0.08);color:#e8eef6;
+               border:1.5px solid rgba(255,255,255,0.2);padding:4px 10px;
+               border-radius:7px;font-family:inherit;font-size:.7rem;
+               font-weight:600;cursor:pointer;align-items:center;gap:5px;height:24px;box-sizing:border-box;">
+        🌐 İnternet bağlantısını kes
+      </button>
       <button id="pwaInstallBtn" onclick="pwaInstall()"
         style="display:none;background:rgba(255,255,255,0.08);color:#e8eef6;
                border:1.5px solid rgba(255,255,255,0.2);padding:4px 10px;
@@ -11711,9 +11718,37 @@ body.hais-offline #haisCevrimdisi{display:inline-block;}
   document.addEventListener('input', function (e) { if (e.target && (MGRS_IDS.indexOf(e.target.id) >= 0 || e.target.id === 'dtnAzimuth' || e.target.id === 'dtnYan')) alanDogrula(e.target); });
 
   /* ───── 4) Çevrimdışı rozeti ───── */
+  /* Manuel internet modu: "İnternet bağlantısını kes" açıkken dış ağ istekleri engellenir */
+  var MANUEL_KEY = 'hais_internet_kesik';
+  function manuelKesik() { try { return localStorage.getItem(MANUEL_KEY) === '1'; } catch (e) { return false; } }
+  var _fetchOrijinal = window.fetch ? window.fetch.bind(window) : null;
+  if (_fetchOrijinal) {
+    window.fetch = function (input, init) {
+      if (manuelKesik()) {
+        var url = (typeof input === 'string') ? input : (input && input.url) || '';
+        var dis = /^https?:\/\//i.test(url) && url.indexOf(location.origin) !== 0;
+        if (dis) return Promise.reject(new TypeError('İnternet bağlantısı kesik (manuel mod)'));
+      }
+      return _fetchOrijinal(input, init);
+    };
+  }
+  function netDugmeGuncelle() {
+    var b = $('netToggleBtn'); if (!b) return;
+    var kesik = manuelKesik();
+    b.textContent = kesik ? '📴 İnterneti bağla' : '🌐 İnternet bağlantısını kes';
+    b.title = kesik ? 'Dış ağ isteklerini yeniden aç' : 'Dış ağ isteklerini kapat (çevrimdışı saha modu)';
+    b.style.background = kesik ? 'rgba(220,38,38,0.25)' : 'rgba(255,255,255,0.08)';
+  }
+  window.haisNetToggle = function () {
+    var yeni = !manuelKesik();
+    try { localStorage.setItem(MANUEL_KEY, yeni ? '1' : '0'); } catch (e) {}
+    netDugmeGuncelle(); ag();
+    toast(yeni ? 'İnternet kesildi: dış ağ istekleri engellendi' : 'İnternet bağlandı');
+  };
   function ag() {
-    var off = navigator.onLine === false;
+    var off = manuelKesik() || navigator.onLine === false;
     document.body.classList.toggle('hais-offline', off);
+    netDugmeGuncelle();
     if (off) toast('İnternet yok: hesaplar çalışır, canlı veri ve Ortak Ekran çalışmaz');
   }
   window.addEventListener('online', ag); window.addEventListener('offline', ag);
