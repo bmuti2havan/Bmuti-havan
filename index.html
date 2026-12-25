@@ -4650,46 +4650,16 @@ body {
 
     // Parse MGRS → {zone, band, sq, easting, northing}
     function kvParseMgrs(mgrs) {
-        var s = mgrs.trim().toUpperCase().replace(/\s+/g,' ');
-        var p = s.split(' ');
-        if (p.length < 4) return null;
-        // p[0] = "37S" or "37" with separate band
-        var zoneStr = p[0];
-        var zone, band, sq, eL, nL;
-        if (/^\d+[A-Z]$/.test(zoneStr)) {
-            zone = parseInt(zoneStr);
-            band = zoneStr.slice(-1);
-            sq   = p[1];
-            eL   = parseInt(p[2]);
-            nL   = parseInt(p[3]);
-        } else if (/^\d+$/.test(zoneStr) && p.length >= 5) {
-            zone = parseInt(zoneStr);
-            band = p[1];
-            sq   = p[2];
-            eL   = parseInt(p[3]);
-            nL   = parseInt(p[4]);
-        } else { return null; }
-        var COL = ['ABCDEFGH','JKLMNPQR','STUVWXYZ'];
-        var ROW = 'ABCDEFGHJKLMNPQRSTUV';
-        var cSet = COL[(zone-1)%3];
-        var cIdx = cSet.indexOf(sq[0]);
-        var rIdx = ROW.indexOf(sq[1]);
-        if (cIdx < 0 || rIdx < 0) return null;
-        // S band min northing ~3,500,000 → cycles=1
-        var LAT_MIN = {'C':1100000,'D':2000000,'E':2800000,'F':3700000,'G':4600000,
-                       'H':5500000,'J':6400000,'K':7300000,'L':8200000,'M':9100000,
-                       'N':0,'P':900000,'Q':1800000,'R':2700000,'S':3600000,
-                       'T':4500000,'U':5400000,'V':6300000,'W':7200000,'X':8100000};
-        var minN   = LAT_MIN[band] || 0;
-        var cycles = Math.floor(minN / 2000000);
-        var northing = rIdx*100000 + nL + cycles*2000000;
-        if (northing < minN - 500000) northing += 2000000;
-        return { zone:zone, band:band, sq:sq, easting:(cIdx+1)*100000+eL, northing:northing };
+        // Tek çözümleyici: mgrsToUtm (esnek yazım + çift/tek dilim satır harfleri doğru)
+        var u = mgrsToUtm(mgrs);
+        if (!u) return null;
+        var p = normalizeMgrs(mgrs).split(' ');
+        return { zone:u.zone, band:u.latBand, sq:p[1], easting:u.easting, northing:u.northing };
     }
 
     function kvToMgrs(zone, sq, easting, northing, band) {
         var COL = ['ABCDEFGH','JKLMNPQR','STUVWXYZ'];
-        var ROW = 'ABCDEFGHJKLMNPQRSTUV';
+        var ROW = (zone % 2 === 1) ? 'ABCDEFGHJKLMNPQRSTUV' : 'FGHJKLMNPQRSTUVABCDE'; // çift dilimde satır harfleri 5 kayık
         var cSet = COL[(zone-1)%3];
         var cIdx = Math.floor(easting/100000)-1;
         var cLet = cSet[((cIdx%8)+8)%8] || sq[0];
@@ -6718,33 +6688,32 @@ const dtac_m43a1b1 = {
         return { bh: 41, bhFrac: 0, bhDec: 41, tabiiYan: 33.8, ucusSuresi: 40.8 };
     }
 
-    function normalizeMgrs(raw) {
-        var s = raw.trim().toUpperCase().replace(/[-,]+/g,'').replace(/\s+/g,' ').trim();
-        var m;
-        // P1: "37S BV 89059 58179"
-        m = s.match(/^(\d{1,2}[A-Z]) ([A-Z]{2}) (\d{1,5}) (\d{1,5})$/);
-        if (m) return m[1]+' '+m[2]+' '+m[3].padEnd(5,'0').slice(0,5)+' '+m[4].padEnd(5,'0').slice(0,5);
-        // P2: "37SBV 89059 58179"
-        m = s.match(/^(\d{1,2}[A-Z])([A-Z]{2}) (\d{1,5}) (\d{1,5})$/);
-        if (m) return m[1]+' '+m[2]+' '+m[3].padEnd(5,'0').slice(0,5)+' '+m[4].padEnd(5,'0').slice(0,5);
-        // P3: "37SBV89059 58179"
-        m = s.match(/^(\d{1,2}[A-Z])([A-Z]{2})(\d{1,5}) (\d{1,5})$/);
-        if (m) return m[1]+' '+m[2]+' '+m[3].padEnd(5,'0').slice(0,5)+' '+m[4].padEnd(5,'0').slice(0,5);
-        // P4: "37S BV8905958179"
-        m = s.match(/^(\d{1,2}[A-Z]) ([A-Z]{2})(\d{8,10})$/);
-        if (m) { var d=m[3],mid=Math.floor(d.length/2); return m[1]+' '+m[2]+' '+d.slice(0,mid).padEnd(5,'0').slice(0,5)+' '+d.slice(mid).padEnd(5,'0').slice(0,5); }
-        // P5: "37SBV8905958179"
-        m = s.match(/^(\d{1,2})([A-Z])([A-Z]{2})(\d{8,10})$/);
-        if (m) { var d=m[4],mid=Math.floor(d.length/2); return m[1]+m[2]+' '+m[3]+' '+d.slice(0,mid).padEnd(5,'0').slice(0,5)+' '+d.slice(mid).padEnd(5,'0').slice(0,5); }
-        // P6: "37S DG 3456726899"
-        m = s.match(/^(\d{1,2}[A-Z]) ([A-Z]{2}) (\d{8,10})$/);
-        if (m) { var d=m[3],mid=Math.floor(d.length/2); return m[1]+' '+m[2]+' '+d.slice(0,mid).padEnd(5,'0').slice(0,5)+' '+d.slice(mid).padEnd(5,'0').slice(0,5); }
-        return raw; // değiştiremedik, olduğu gibi bırak
+    // Esnek MGRS normalizasyonu: büyük/küçük harf, boşluk/tire/virgül/nokta, bitişik veya
+    // ayrı yazım ("38smf1234567890", "38s mf 12345 67890", "38 S MF 123 456", "38s m f 1234 5678").
+    // Rakamlar tek blokta ise yarı yarıya (E/N) bölünür; iki blokta ise ayrı ayrı sağdan sıfırla
+    // tamamlanır (MGRS kuralı: GB sol-alt köşe). Rakamsız "38S MF" yalnızca allowSquare ile
+    // (harita arama) 100 km karenin merkezi olarak kabul edilir; atış hesabı bunu REDDEDER.
+    function normalizeMgrs(raw, allowSquare) {
+        if (raw == null) return raw;
+        var s = String(raw).trim().toUpperCase().replace(/[-,.:;_\/\\]+/g,' ').replace(/\s+/g,' ').trim();
+        var m = s.match(/^(\d{1,2}) ?([A-Z]) ?([A-Z]) ?([A-Z]) ?(\d*)(?: (\d+))?$/);
+        if (!m) return raw;
+        var a = m[5], b = m[6], e, n;
+        if (b !== undefined) {
+            if (!a || a.length > 5 || b.length > 5) return raw;
+            e = a; n = b;
+        } else if (a === '') {
+            if (!allowSquare) return raw;
+            e = '50000'; n = '50000';
+        } else if (a.length % 2 === 0 && a.length <= 10) {
+            e = a.slice(0, a.length/2); n = a.slice(a.length/2);
+        } else return raw;
+        return m[1]+m[2]+' '+m[3]+m[4]+' '+e.padEnd(5,'0')+' '+n.padEnd(5,'0');
     }
 
-    function mgrsToUtm(gridStr) {
+    function mgrsToUtm(gridStr, allowSquare) {
         // Normalize format first (handle boşluksuz yazım etc.)
-        gridStr = normalizeMgrs(gridStr);
+        gridStr = normalizeMgrs(gridStr, allowSquare);
         const s = gridStr.trim().toUpperCase().replace(/\s+/g, ' ');
         const parts = s.split(' ');
         if (parts.length < 4) return null;
@@ -6759,7 +6728,7 @@ const dtac_m43a1b1 = {
 
         const eLocal = parseInt(parts[2]);   // 0-99999
         const nLocal = parseInt(parts[3]);   // 0-99999
-        if (isNaN(eLocal) || isNaN(nLocal)) return null;
+        if (isNaN(eLocal) || isNaN(nLocal) || eLocal > 99999 || nLocal > 99999) return null;
 
         // --- Easting hesabı ---
         const colSet = _COL_LETTERS[(zone - 1) % 3];
@@ -8887,7 +8856,7 @@ Mesafe düzeltmesi: ${metro.toplamM >= 0 ? '+' : ''}${metro.toplamM} m\n`;
         var raw = input.value.trim().toUpperCase();
         if (!raw) return;
 
-        var u = mgrsToUtm(raw);
+        var u = mgrsToUtm(raw, true);
         if (!u) {
             if (statusEl) { statusEl.textContent = '✗ Geçersiz MGRS (örn: 37S CB 50000 50000)'; statusEl.style.color = '#b91c1c'; }
             return;
