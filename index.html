@@ -25,7 +25,7 @@
   window.addEventListener('load',function(){setTimeout(function(){yaz(CRASH_KEY,0);},3000);});
   window.haisHataGunlugu=function(){return oku(LOG_KEY,[]);};
   window.haisHataTemizle=function(){yaz(LOG_KEY,[]);};
-  window.HAIS_SURUM='hais-v89';
+  window.HAIS_SURUM='hais-v92';
   window.haisHataGoster=function(){
     var eski=document.getElementById('haisHataOv'); if(eski) eski.remove();
     var ov=document.createElement('div'); ov.id='haisHataOv';
@@ -4966,7 +4966,7 @@ body {
 
             // SW kodu inline — ayrı sw.js dosyası gerekmez
             var swCode = `
-const CACHE = 'hais-v89';
+const CACHE = 'hais-v92';
 const ASSETS = [location.href];
 
 self.addEventListener('install', e => {
@@ -5054,7 +5054,7 @@ self.addEventListener('fetch', e => {
                         navigator.serviceWorker.register(swUrl, { scope: './' })
                             .then(function(reg) {
                                 console.log('[PWA] SW inline (blob) kayıtlı — geçici, yedek çözüm');
-                                caches.open('hais-v89').then(function(c) {
+                                caches.open('hais-v92').then(function(c) {
                                     c.add(location.href);
                                 });
                             })
