@@ -1,10 +1,11 @@
-const CACHE = 'hais-v93';
+const CACHE = 'hais-v94';
 const ASSETS = ['./', './index.html'];
+const TALIMNAME = ['./talimname_81mm.pdf', './talimname_106mm.pdf', './talimname_120mm.pdf'];
 const KILAVUZ = ['./kilavuz/aydin.jpg', './kilavuz/cal120.jpg', './kilavuz/cekmece.jpg', './kilavuz/defter.jpg', './kilavuz/demet.jpg', './kilavuz/dost.jpg', './kilavuz/gece.jpg', './kilavuz/girdi.jpg', './kilavuz/giris.jpg', './kilavuz/gozet.jpg', './kilavuz/harita.jpg', './kilavuz/konvoy1.jpg', './kilavuz/konvoy2.jpg', './kilavuz/liste.jpg', './kilavuz/metro1.jpg', './kilavuz/metro2.jpg', './kilavuz/polar.jpg', './kilavuz/sis.jpg', './kilavuz/sonuc1.jpg', './kilavuz/sonuc2.jpg', './kilavuz/tanzim1.jpg', './kilavuz/tanzim2.jpg', './kilavuz/teknik.jpg', './kilavuz/ust.jpg', './kilavuz/zaman1.jpg', './kilavuz/zaman2.jpg', './kilavuz/zaman3.jpg'];
 
 self.addEventListener('install', e => {
     e.waitUntil(
-        caches.open(CACHE).then(c => c.addAll(ASSETS).then(() => Promise.all(KILAVUZ.map(u => c.add(u).catch(() => {}))))).catch(() => {})
+        caches.open(CACHE).then(c => c.addAll(ASSETS).then(() => Promise.all(KILAVUZ.concat(TALIMNAME).map(u => c.add(u).catch(() => {}))))).catch(() => {})
     );
     self.skipWaiting();
 });
@@ -12,13 +13,14 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
     e.waitUntil(
         caches.keys().then(keys =>
-            Promise.all(keys.filter(k => k !== CACHE && k !== 'hais-offline-sat').map(k => caches.delete(k)))
+            Promise.all(keys.filter(k => /^hais-v\d+$/.test(k) && k !== CACHE).map(k => caches.delete(k)))
         )
     );
     self.clients.claim();
 });
 
 self.addEventListener('fetch', e => {
+    if (e.request.method !== 'GET') return;
     var url = new URL(e.request.url);
 
     // Çevrimdışı uydu karoları — önce önbellek (indirilmiş bölgeler), yoksa ağ
@@ -87,7 +89,7 @@ self.addEventListener('fetch', e => {
                     caches.open(CACHE).then(c => c.put(e.request, res.clone()));
                 }
                 return res;
-            }).catch(() => caches.match('./index.html'));
+            }).catch(() => e.request.mode === 'navigate' ? caches.match('./index.html') : Response.error());
         })
     );
 });

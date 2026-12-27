@@ -25,7 +25,7 @@
   window.addEventListener('load',function(){setTimeout(function(){yaz(CRASH_KEY,0);},3000);});
   window.haisHataGunlugu=function(){return oku(LOG_KEY,[]);};
   window.haisHataTemizle=function(){yaz(LOG_KEY,[]);};
-  window.HAIS_SURUM='hais-v93';
+  window.HAIS_SURUM='hais-v94';
   window.haisHataGoster=function(){
     var eski=document.getElementById('haisHataOv'); if(eski) eski.remove();
     var ov=document.createElement('div'); ov.id='haisHataOv';
@@ -4519,52 +4519,7 @@ body {
       });
 
       // Content
-      if (p.isAI) {
-        const aiDiv = document.createElement('div');
-        aiDiv.style.padding = '10px 0';
-        const desc = document.createElement('div');
-        desc.style.cssText = 'font-size:.78rem;color:var(--c-muted);margin-bottom:12px;';
-        desc.textContent = 'Sistemdeki hesaplamaları analiz edebilir, soru sorabilirsiniz.';
-        const chatBox = document.createElement('div');
-        chatBox.id = 'bilgiAiChat';
-        chatBox.style.cssText = 'height:260px;overflow-y:auto;background:var(--c-bg);border:1.5px solid var(--c-border);border-radius:var(--r);padding:10px;font-size:.8rem;margin-bottom:8px;';
-        const btnsDiv = document.createElement('div');
-        btnsDiv.style.cssText = 'display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;';
-        [['📊 Analiz','Mevcut hesaplama sonuçlarını analiz et'],
-         ['🌬️ Metro','Hava durumunu çek ve metro düzeltmesi hesapla'],
-         ['⚠️ Emniyet','Emniyet mesafeleri kontrolü yap']].forEach(function(item) {
-            const b = document.createElement('button');
-            b.className = 'ai-quick-btn';
-            b.textContent = item[0];
-            b.onclick = function() { aiBilgiSend(item[1]); };
-            btnsDiv.appendChild(b);
-        });
-        const rowDiv = document.createElement('div');
-        rowDiv.style.cssText = 'display:flex;gap:6px;';
-        const inp = document.createElement('input');
-        inp.type = 'text';
-        inp.placeholder = 'Soru sor...';
-        inp.style.cssText = 'flex:1;padding:8px 12px;border:1.5px solid var(--c-border);border-radius:var(--r);font-family:inherit;font-size:.82rem;outline:none;';
-        inp.onkeydown = function(e) { if(e.key==='Enter') { aiBilgiSend(inp.value); inp.value=''; } };
-        const sendBtn = document.createElement('button');
-        sendBtn.className = 'btn btn-primary';
-        sendBtn.style.padding = '8px 14px';
-        sendBtn.textContent = 'Sor';
-        sendBtn.onclick = function() { aiBilgiSend(inp.value); inp.value=''; };
-        rowDiv.appendChild(inp);
-        rowDiv.appendChild(sendBtn);
-        aiDiv.appendChild(desc);
-        aiDiv.appendChild(chatBox);
-        aiDiv.appendChild(btnsDiv);
-        aiDiv.appendChild(rowDiv);
-        const bc = document.getElementById('bilgiContent');
-        bc.innerHTML = '';
-        bc.appendChild(aiDiv);
-        const mainChat = document.getElementById('aiChat');
-        if (mainChat && chatBox) chatBox.innerHTML = mainChat.innerHTML;
-      } else {
-        document.getElementById('bilgiContent').innerHTML = p.content;
-      }
+      document.getElementById('bilgiContent').innerHTML = p.content;
     }
 
     // ── HARİTA, ÇEVRE ANALİZİ VE YAPAY ZEKA ────────────────────────────────
@@ -4966,7 +4921,7 @@ body {
 
             // SW kodu inline — ayrı sw.js dosyası gerekmez
             var swCode = `
-const CACHE = 'hais-v93';
+const CACHE = 'hais-v94';
 const ASSETS = [location.href];
 
 self.addEventListener('install', e => {
@@ -5054,7 +5009,7 @@ self.addEventListener('fetch', e => {
                         navigator.serviceWorker.register(swUrl, { scope: './' })
                             .then(function(reg) {
                                 console.log('[PWA] SW inline (blob) kayıtlı — geçici, yedek çözüm');
-                                caches.open('hais-v93').then(function(c) {
+                                caches.open('hais-v94').then(function(c) {
                                     c.add(location.href);
                                 });
                             })
@@ -8422,182 +8377,6 @@ function calculateManualMetro(atisIaDeg, hedefMesafe, caliber, bh, ammoId) {
     function toggleBH120() { bhAuto120 = !bhAuto120; document.getElementById('bh120Row').style.display = (currentCaliber === '120' && !bhAuto120) ? 'flex' : 'none'; document.getElementById('toggleBhMode120').innerHTML = bhAuto120 ? '🔄 Otomatik BH (Aktif)' : '🔧 Manuel BH'; hesaplaTekHedef(); }
     function toggleBH81() { bhAuto81 = !bhAuto81; document.getElementById('bh81Row').style.display = (currentCaliber === '81' && currentAmmo81 !== 'm301a2' && !bhAuto81) ? 'flex' : 'none'; document.getElementById('toggleBhMode81').innerHTML = bhAuto81 ? '🔄 Otomatik BH (Aktif)' : '🔧 Manuel BH'; hesaplaTekHedef(); }
 
-    function calcMetroAI(weather, havIaDeg, mesafe) {
-        if (!weather || !mesafe) return null;
-
-        // Hava durumu değerlerini metro form'una geçici yaz
-        var ruzgarHiziEl  = document.getElementById('ruzgarHizi');
-        var ruzgarYonuEl  = document.getElementById('ruzgarYonu');
-        var sicaklikEl    = document.getElementById('havaSicaklik');
-        var basincEl      = document.getElementById('havaBasinc');
-        var nemEl         = document.getElementById('nemOrani');
-
-        // Mevcut değerleri sakla
-        var prevHiz  = ruzgarHiziEl  ? ruzgarHiziEl.value  : '';
-        var prevYon  = ruzgarYonuEl  ? ruzgarYonuEl.value   : '';
-        var prevSic  = sicaklikEl    ? sicaklikEl.value     : '';
-        var prevBas  = basincEl      ? basincEl.value       : '';
-        var prevNem  = nemEl         ? nemEl.value          : '';
-
-        // Weather datasını form'a yaz
-        if (ruzgarHiziEl) ruzgarHiziEl.value = Math.round(weather.windSpeed / 1.852 * 10) / 10; // km/h → knot
-        if (ruzgarYonuEl) ruzgarYonuEl.value = Math.round(weather.windDirDeg * 6400 / 360);
-        if (sicaklikEl)   sicaklikEl.value   = weather.temp;
-        if (basincEl)     basincEl.value     = Math.round(weather.pressure);
-        if (nemEl)        nemEl.value        = weather.humidity;
-
-        // Gerçek metro formülünü çalıştır
-        var bhForMetroAI = metroBhSec(mesafe);
-        var ammoIdForMetroAI = (currentCaliber === '81') ? currentAmmo81 : null;
-        var result = calculateManualMetro(havIaDeg, mesafe, currentCaliber, bhForMetroAI, ammoIdForMetroAI);
-
-        // Değerleri geri yükle
-        if (ruzgarHiziEl) ruzgarHiziEl.value = prevHiz;
-        if (ruzgarYonuEl) ruzgarYonuEl.value = prevYon;
-        if (sicaklikEl)   sicaklikEl.value   = prevSic;
-        if (basincEl)     basincEl.value     = prevBas;
-        if (nemEl)        nemEl.value        = prevNem;
-
-        if (!result) return null;
-        return {
-            yanMils: result.yanMils    || 0,
-            toplamM: result.rangeMeters || 0
-        };
-    }
-
-    // ── ORTAK AI ÇAĞRI (paralel yarış — ilk cevap kazanır) ────────────────────
-    async function callAI(sysPrompt, history, onStatus) {
-        const messages = [
-            { role: 'system', content: sysPrompt },
-            ...history
-        ];
-
-        if (onStatus) onStatus('Yanıt bekleniyor...');
-
-        // İki servisi AYNI ANDA başlat — hangisi önce cevap verirse onu al
-        const servisler = [
-            {
-                url: 'https://ai.hackclub.com/chat/completions',
-                body: { messages: messages }
-            },
-            {
-                url: 'https://text.pollinations.ai/openai',
-                body: { model: 'openai', messages: messages, private: true }
-            }
-        ];
-
-        const denemeler = servisler.map(async (servis) => {
-            const resp = await fetch(servis.url, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(servis.body)
-            });
-            if (!resp.ok) throw new Error('HTTP ' + resp.status);
-            const data = await resp.json();
-            const answer = data?.choices?.[0]?.message?.content;
-            if (!answer || !answer.trim()) throw new Error('boş');
-            return answer;
-        });
-
-        // Promise.any: ilk BAŞARILI cevabı döndürür, ikisi de patlarsa hata
-        try {
-            const answer = await Promise.any(denemeler);
-            return { ok: true, text: answer };
-        } catch (e) {
-            // ikisi de başarısız — kısa bekleyip bir kez daha dene (tek servis)
-            try {
-                await new Promise(r => setTimeout(r, 1500));
-                const answer = await Promise.any(servisler.map(async (servis) => {
-                    const resp = await fetch(servis.url, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(servis.body)
-                    });
-                    if (!resp.ok) throw new Error('HTTP ' + resp.status);
-                    const data = await resp.json();
-                    const a = data?.choices?.[0]?.message?.content;
-                    if (!a || !a.trim()) throw new Error('boş');
-                    return a;
-                }));
-                return { ok: true, text: answer };
-            } catch (e2) {
-                return { ok: false, error: 'Sunucular yoğun' };
-            }
-        }
-    }
-
-    function buildSystemPrompt(weather, metro) {
-        const sonuc = document.getElementById('sonucAlan')?.innerText?.replace(/\s+/g,' ').trim() || 'Hesaplama yapilmadi.';
-        const mevzi = document.getElementById('mevziGrid')?.value || '';
-        const hedef = document.getElementById('hedefGrid')?.value || '';
-        const kalibr = (typeof currentCaliber !== 'undefined' ? currentCaliber : '?') + 'mm';
-        const dtnIA  = document.getElementById('dtnAzimuth')?.value || '';
-        const dtnYan = document.getElementById('dtnYan')?.value || '';
-
-        let ctx = `Sen "HAİS - Havan Ateş İdare Sistemi" uygulamasına entegre edilmiş bir Türk askeri havan ateş idare asistanısın.
-Görevin: havan ateş idaresi, balistik hesaplamalar, talimname kuralları, metro düzeltmeleri ve uygulama kullanımı hakkında kısa, net, teknik Türkçe yanıtlar vermek.
-
-=== HAVAN SİSTEMİ TEKNİK BİLGİLERİ (KKT 315-29 / KKYY 164-14) ===
-
-81mm MKE-214: BH1–BH6, yivsiz UT-1 | Menzil: BH1=250–1400m, BH2=600–2550m, BH3=1200–3550m, BH4=2050–4450m, BH5=2950–5300m, BH6=3750–5850m | Emniyet B=500m | Tabii yan=0
-
-106mm M329A1: Menzil 920–5650m | Yükseliş sabit 900mil | Tabii yan 29–34mil SOL | Emniyet B=700m
-
-120mm Mod-209: BH1–BH10 | Menzil 1500–8300m | Emniyet B=900m | TAC BH bazlı
-
-Hedef Yanı = DTN İstikameti + DTN Yanı − Hedef İstikameti (0–6400 mil modülo)
-TAC: hedef yukarıdaysa nisangah azalır, aşağıdaysa artar
-İleri Gözetleyici komutları: Sağ/Sol X mil, İleri/Geri X m, TAC ±X mil
-
-=== AKTİF HESAPLAMA ===
-Kalibr: ${kalibr} | Mevzi: ${mevzi} | Hedef: ${hedef}
-DTN: ${dtnIA}mil | DTN Yan: ${dtnYan}mil
-Son sonuç: ${sonuc}
-`;
-
-        if (weather) {
-            ctx += `\n=== CANLI HAVA DURUMU ===
-Sıcaklık: ${weather.temp}°C (Hissedilen: ${weather.feelsLike}°C)
-Nem: ${weather.humidity}%, Basınç: ${Math.round(weather.pressure)} hPa
-Rüzgar: ${weather.windSpeed} km/h ${weather.windDirName} (${Math.round(weather.windDirDeg)}°)\n`;
-            if (metro) {
-                ctx += `\n=== METRO HESABI ===
-Yan düzeltmesi: ${metro.yanMils >= 0 ? '+' : ''}${metro.yanMils} mil
-Mesafe düzeltmesi: ${metro.toplamM >= 0 ? '+' : ''}${metro.toplamM} m\n`;
-            }
-        }
-
-        ctx += '\nYanıtlarını Türkçe ver. Teknik sorularda talimname referansları kullan. Kısa ve operasyonel olmaya özen göster.';
-        return ctx;
-    }
-
-    function aiAddMsg(role, text) {
-        const div = document.createElement('div');
-        div.className = role === 'user' ? 'ai-msg-user' : 'ai-msg-ai';
-        div.innerHTML = '<div class="ai-role">' + (role==='user' ? 'SEN' : '✨ ASİSTAN') + '</div>'
-            + text.replace(/\n/g, '<br>');
-        aiChatEl.appendChild(div);
-        aiChatEl.scrollTop = aiChatEl.scrollHeight;
-    }
-
-    function setAiStatus(text, active) {
-        const dot  = document.getElementById('aiStatusDot');
-        const span = document.getElementById('aiStatusText');
-        if (dot)  dot.style.background  = active ? '#facc15' : '#4ade80';
-        if (span) span.textContent = text;
-    }
-
-    function aiBilgiSend(q) {
-        if (!q || !q.trim()) return;
-        const input = document.getElementById('bilgiAiInput');
-        if (input) input.value = '';
-        aiSend(q).then(() => {
-            const mainChat = document.getElementById('aiChat');
-            const bilgiChat = document.getElementById('bilgiAiChat');
-            if (mainChat && bilgiChat) bilgiChat.innerHTML = mainChat.innerHTML;
-        });
-    }
-
     var _mapInitTries = 0;
     function initMap() {
         if (_map) return;
@@ -9312,15 +9091,6 @@ Mesafe düzeltmesi: ${metro.toplamM >= 0 ? '+' : ''}${metro.toplamM} m\n`;
     let bhAuto120 = true;
     let bhAuto81 = true;
 
-    const CLAUDE_URL = 'https://text.pollinations.ai/openai';
-    const CLAUDE_MODEL = 'openai';
-
-    const _WIND_DIRS_AI = ['Kuzey','Kuzeydoğu','Doğu','Güneydoğu','Güney','Güneybatı','Batı','Kuzeybatı'];
-
-    let aiHistory = [];   // Konuşma geçmişi
-
-    let lastWeatherData = null;
-
     var _map = null;
 
     var _mevziMarker = null;
@@ -9878,8 +9648,6 @@ Mesafe düzeltmesi: ${metro.toplamM >= 0 ? '+' : ''}${metro.toplamM} m\n`;
     // gerek yoktur.
     const mod236DtacPerBH = {1:0.6,2:0.6,3:0.5,4:0.5,5:0.4,6:0.4,7:0.4,8:0.4,9:0.3,10:0.3};
 
-    let aiChatEl = null; // initialized after DOM ready
-
     // Ortak yardımcı: lat/lng için 2 kaynaktan rakım çekip ortalamasını döndürür
     // İki DEM kaynağından (SRTM 30m + Copernicus 90m) ham yükseklik değerlerini çeker.
     // Değerlendirme/seçim yapmaz, sadece ham veriyi döndürür.
@@ -10211,82 +9979,6 @@ Mesafe düzeltmesi: ${metro.toplamM >= 0 ? '+' : ''}${metro.toplamM} m\n`;
         input.placeholder = '';
     }
 
-    async function fetchWeatherForAI(lat, lon) {
-        try {
-            const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat.toFixed(5)
-                + '&longitude=' + lon.toFixed(5)
-                + '&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,wind_direction_10m,pressure_msl&timezone=auto';
-            const r = await fetch(url, { signal: AbortSignal.timeout(8000) });
-            if (!r.ok) return null;
-            const data = await r.json();
-            if (!data.current) return null;
-            const c = data.current;
-            const wDir = c.wind_direction_10m || 0;
-            return {
-                temp:        c.temperature_2m,
-                feelsLike:   c.apparent_temperature,
-                humidity:    c.relative_humidity_2m,
-                windSpeed:   c.wind_speed_10m,
-                windDirDeg:  wDir,
-                windDirName: _WIND_DIRS_AI[Math.round(((wDir+22.5)%360)/45)%8],
-                pressure:    c.pressure_msl
-            };
-        } catch(e) { return null; }
-    }
-
-    async function aiSend(question) {
-        if (!question.trim()) return;
-        aiAddMsg('user', question);
-        document.getElementById('aiInput').value = '';
-        setAiStatus('Düşünüyor...', true);
-
-        const loadDiv = document.createElement('div');
-        loadDiv.className = 'ai-loading';
-        loadDiv.textContent = '⟳ Yanıt hazırlanıyor...';
-        aiChatEl.appendChild(loadDiv);
-        aiChatEl.scrollTop = aiChatEl.scrollHeight;
-
-        // Hava durumu otomatik çek
-        if (!lastWeatherData) {
-            try {
-                const hedefGrid = document.getElementById('hedefGrid').value;
-                const u = mgrsToUtm(hedefGrid);
-                if (u) {
-                    const isSouth = 'CDEFGHJKLM'.includes(u.latBand);
-                    const ll = utmToLatLng(u.zone, u.easting, u.northing, isSouth);
-                    if (ll && !isNaN(ll.lat)) {
-                        lastWeatherData = await fetchWeatherForAI(ll.lat, ll.lng);
-                    }
-                }
-            } catch(e) {}
-        }
-
-        let metro = null;
-        if (lastWeatherData) {
-            const sonucEl = document.getElementById('sonucAlan');
-            const mesajMatch = sonucEl ? sonucEl.innerText.match(/(\d{3,5})\s*m/) : null;
-            const mesafe = mesajMatch ? parseInt(mesajMatch[1]) : 3000;
-            const havIA  = parseFloat(document.getElementById('dtnAzimuth')?.value || 0);
-            metro = calcMetroAI(lastWeatherData, havIA, mesafe);
-        }
-
-        const sysPrompt = buildSystemPrompt(lastWeatherData, metro);
-        aiHistory.push({ role: 'user', content: question });
-        if (aiHistory.length > 16) aiHistory = aiHistory.slice(-16);
-
-        const result = await callAI(sysPrompt, aiHistory, function(s){ setAiStatus(s, true); });
-        loadDiv.remove();
-
-        if (result.ok) {
-            aiHistory.push({ role: 'assistant', content: result.text });
-            aiAddMsg('ai', result.text);
-            setAiStatus('Hazır', false);
-        } else {
-            aiAddMsg('ai', '⚠️ Şu an yanıt alınamadı (' + result.error + '). Birkaç saniye sonra tekrar dene.');
-            setAiStatus('Hata', false);
-        }
-    }
-
     async function fetchCevreAnalizi(hedefGrid) {
         const panel = document.getElementById('cevreAnaliziPanel');
         const icerik = document.getElementById('cevreAnaliziIcerik');
@@ -10431,7 +10123,6 @@ Mesafe düzeltmesi: ${metro.toplamM >= 0 ? '+' : ''}${metro.toplamM} m\n`;
 
 document.addEventListener("DOMContentLoaded", function() {
 
-    aiChatEl = document.getElementById('aiChat');
     setTimeout(() => renderBilgi(0), 100);
     // Harita her zaman açık - sayfa yüklenince başlat
     setTimeout(function() {
@@ -11238,24 +10929,6 @@ document.addEventListener("DOMContentLoaded", function() {
     document.getElementById('bilgiModal').addEventListener('click', function(e) {
       if (e.target === this) this.style.display = 'none';
     });
-
-
-    // ── YAPAY ZEKA ASİSTANI (Groq / Llama-3.3-70B) ─────────────────────────
-    // API anahtarı Cloudflare Worker'da gizli — buraya sadece Worker URL'i yazılır
-    // Cloudflare Worker kurulduktan sonra aşağıdaki URL'i güncelleyin
-
-    // ── Hava durumu çek ──────────────────────────────────────────────────────
-
-    // ── Metro hesapla (koddaki formülle) ─────────────────────────────────────
-
-    // ── Sistem bağlamını topla ────────────────────────────────────────────────
-
-    // ── UI helpers ───────────────────────────────────────────────────────────
-
-
-
-    // ── Event listeners ──────────────────────────────────────────────────────
-    document.getElementById('hesaplaBtn').addEventListener('click', () => { lastWeatherData = null; }, true);
 
 
     // ── UYDU HARİTASI (Leaflet + Esri) ─────────────────────────────────────
